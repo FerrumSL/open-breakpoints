@@ -1,11 +1,15 @@
 # open-breakpoints
 
+[![check](https://github.com/FerrumSL/open-breakpoints/actions/workflows/check.yml/badge.svg)](https://github.com/FerrumSL/open-breakpoints/actions/workflows/check.yml)
+
 Historical antimicrobial breakpoint tables, rebuilt from the original guideline documents in
 the format of WHONET's `Breakpoints.txt`. Every value is traced to its place in the source
 document and checked.
 
-**Status: draft.** No row in this repository has been reviewed by a clinical microbiologist or
-accepted by WHONET. Do not use the rows for interpretation yet.
+**Status: draft.** One person has compared all 85 rows of the 2012 table with the printed
+source and found no differences; the second, independent comparison is still to come. No row has
+been reviewed by a clinical microbiologist or accepted by WHONET. Do not use the rows for
+interpretation yet.
 
 ## Background
 
@@ -14,7 +18,11 @@ susceptible or resistant. EUCAST and CLSI revise their breakpoints every year, s
 only be interpreted, or reinterpreted, with the table that was valid at the time. The tables
 are published as documents for people. WHONET maintains an open, machine-readable collection of
 them, [`Breakpoints.txt`](https://github.com/WHONET-Development/AMRIE), which WHONET itself and
-other software read.
+other software read. The AMR package for R imports the same file. Because of these gaps it no
+longer interprets Enterobacterales under CLSI 2011 to 2019, and it plans to remove all CLSI and
+EUCAST rows before 2020 until a reliable source is available (AMR issues
+[335](https://github.com/msberends/AMR/issues/335) and
+[350](https://github.com/msberends/AMR/issues/350)).
 
 For some early years that file lacks tables, and a row names at most the table it belongs to,
 not the document version or the place in it. This repository does three things:
@@ -23,7 +31,7 @@ not the document version or the place in it. This repository does three things:
 2. It checks every value: two independent extractions, automatic checks against the rows
    WHONET already has, then comparison with the source by two people. Judgment calls are
    listed for clinical review.
-3. It serves as a working example for the question raised in
+3. It is a working example for the question raised in
    [AMRIE issue 27](https://github.com/WHONET-Development/AMRIE/issues/27): a breakpoint
    format that other software can read, with rows tied to their source and to ATC, LOINC,
    SNOMED CT and GBIF.
@@ -45,21 +53,21 @@ Nothing here is agreed with WHONET, and WHONET decides what it adopts.
 
 ## Method
 
-A table is built in six steps. Each step is one script, and `make eucast-2012` runs the first
-five.
+A table is built in six steps. Steps 1 to 5 are scripts, and `make eucast-2012` runs them.
+Step 6 is done by people.
 
-1. **First extraction.** `extract/eucast.py` reads the Excel workbook and writes every drug
+1. First extraction: `extract/eucast.py` reads the Excel workbook and writes every drug
    line as printed. Footnote marks are separated from values by the font of the cell.
-2. **Second extraction.** `R/extract_eucast_pdf.R` reads the PDF of the same table, with other
+2. Second extraction: `R/extract_eucast_pdf.R` reads the PDF of the same table, with other
    software and without the first result.
-3. **Comparison.** `R/compare_extractions.R` compares the two, cell by cell.
-4. **Encoding.** `R/encode_eucast.R` applies WHONET's conventions and writes the rows. Every
+3. Comparison: `R/compare_extractions.R` compares the two, cell by cell.
+4. Encoding: `R/encode_eucast.R` applies WHONET's conventions and writes the rows. Every
    case that needed a decision goes to a list for the reviewer. The script stops on a line it
    has no rule for.
-5. **Checks against WHONET's rows.** `R/report_eucast.R` applies the same method to tables
+5. Checks against WHONET's rows: `R/report_eucast.R` applies the same method to tables
    that WHONET already has for the year, and compares the new rows with WHONET's rows for the
    next year.
-6. **People.** Two people each compare the rows with the source, without seeing the other's
+6. People: two people each compare the rows with the source, without seeing the other's
    result. The flagged cases are listed for clinical review.
 
 Results of the automatic checks for the 2012 table:
@@ -70,7 +78,9 @@ Results of the automatic checks for the 2012 table:
 - Of the 85 new rows, 81 equal WHONET's 2013 rows. Three differ, and they are the three
   breakpoints that EUCAST lists as revised in v3.1. One row exists only in the draft.
 
-Step 6 is not finished. The limits of each check are stated in the report.
+Step 6 is half done: one person has compared all 85 rows with the source and found no
+differences; the second comparison is not finished. The limits of each check are stated in the
+report.
 
 The conversion rules are documented at the top of `R/encode_eucast.R`, the design decisions and
 open questions in `docs/DESIGN.md`.
@@ -115,7 +125,8 @@ sources/     downloaded source documents (not committed)
 
 A data file has WHONET's 22 columns, in WHONET's order, and three more: `SOURCE_ID` (the
 document), `SOURCE_LOCATOR` (sheet and row in it) and `STATUS` (`draft`, `checked` or
-`reviewed`). Only `reviewed` rows are proposed to WHONET.
+`reviewed`). Rows are offered to WHONET as drafts, with the flagged cases listed for their
+review; WHONET decides what it adopts.
 
 ## Limits
 
@@ -131,6 +142,9 @@ document), `SOURCE_LOCATOR` (sheet and row in it) and `STATUS` (`draft`, `checke
 ## Licence
 
 Not decided yet. Please ask before reuse: open an issue. The breakpoint values are EUCAST's.
+
+The files are offered as they are, without warranty of any kind. They are not meant for clinical
+or surveillance decisions; use the published guideline documents for those.
 
 ## Contact
 

@@ -72,7 +72,8 @@ counted a second time with a separate script and agree.
 
 `draft` (extracted) -> `checked` (two extractions agree, and two people have each compared the
 row with the source without seeing the other's result) -> `reviewed` (judgment calls decided by
-a clinical reviewer). Only `reviewed` rows are proposed to WHONET.
+a clinical reviewer). Rows are offered to WHONET as drafts, with the flagged cases listed for
+their review; WHONET decides what it adopts.
 
 ## Open questions
 
