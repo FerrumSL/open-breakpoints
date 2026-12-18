@@ -1,14 +1,16 @@
 # EUCAST 2012 draft: questions on conventions
 
-For WHONET (Adam). Seven questions. The first two decide how most of the special lines are
-written; the values themselves do not depend on them.
+Questions for WHONET (Adam) on the EUCAST 2012 draft. The first two affect how some rows are
+written, not the values.
 
-The draft follows WHONET's EUCAST 2013 rows, the nearest year. Reading the later years of the
-file showed that 2013 is not how the same source lines are written from 2014 on. We did not
-want to guess which one is wanted for rebuilt rows, so the draft stays with 2013 and the
+The draft follows WHONET's EUCAST 2013 rows, the nearest year. WHONET writes some of these lines
+differently from 2014 on. We did not want to guess which one is wanted for rebuilt rows, so the
 differences are listed here.
 
 ## 1. Which year's layout should rebuilt 2012 rows follow?
+
+Unless you prefer 2013, we'll follow the 2014 and later layout, since you suggested rebuilding
+with present concepts and codes.
 
 | Source line (v2.0) | WHONET 2013 | WHONET 2014 to 2019 | Draft |
 | --- | --- | --- | --- |
@@ -68,12 +70,15 @@ For "-", "NA", "IE" and "Note" no row is written. Is that right for "IE"?
 
 ## Checked
 
-Against the v3.1 PDF (valid from 2013-02-11) on 2026-11-09 and again on 2026-11-10: the three
-values that differ from WHONET's 2013 rows (piperacillin, cefalexin and aztreonam zone
-diameters) are the three that EUCAST's v3.1 list of changes names for this table ("Revised
-breakpoints: Piperacillin, cefalexin and aztreonam (zone)"), and the v3.1 values (zones 20/17,
-14/14 and 24/21) give WHONET's 2013 rows under the same conversion rules. Ceftaroline, present
-only in 2013, is not in the v2.0 table.
+On 2026-12-14 one person compared all 85 values by hand with the printed v2.0 table and found
+no differences. A second comparison is still open.
+
+We also checked the draft against the v3.1 PDF (valid from 2013-02-11) on 9 and 10 November.
+Three values differ from WHONET's 2013 rows: the piperacillin, cefalexin and aztreonam zone
+diameters. These are exactly the three that EUCAST's v3.1 change list names for this table
+("Revised breakpoints: Piperacillin, cefalexin and aztreonam (zone)"), and the v3.1 values
+(zones 20/17, 14/14 and 24/21) give WHONET's 2013 rows under the same conversion rules.
+Ceftaroline, present only in 2013, is not in the v2.0 table.
 
 Note for later years: the EUCAST v3.1 workbook (2013) is password-protected, so its first
 extraction cannot use the same reader; the PDF extraction works on it.
